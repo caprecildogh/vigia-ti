@@ -77,18 +77,6 @@ $env:PORT = "8081"
 npm.cmd start
 ```
 
-### Acesso de demonstração
-
-A tela de entrada oferece botões para os perfis demonstrativos. Também é possível entrar com:
-
-| Perfil | E-mail | Senha de demonstração |
-| --- | --- | --- |
-| Gestor de TI | `victor@vigiati.edu.br` | `123456` |
-| Administração | `diretoria@vigiati.edu.br` | `123456` |
-| Setor financeiro | `carla@vigiati.edu.br` | `123456` |
-| Responsável pelo sistema | `marta@vigiati.edu.br` | `123456` |
-
-Essas contas são destinadas à demonstração local. Os dados persistem em `data/vigiati.db`; essa pasta está fora do versionamento. O botão **Restaurar Exemplo** recria o catálogo e os planos demonstrativos e deve ser usado com atenção às alterações realizadas.
 
 ## Organização
 
