@@ -4,11 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VIGIA-TI — Catálogo Integrado de Sistemas e Ativos de TI</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo-vigiati.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="icon" type="image/png" href="assets/logo_vigia.png">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,7 +15,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
       <div>
         <div class="sb-brand">
-          <div class="sb-logo"><img src="assets/logo-vigiati.jpg" alt="Logo VIGIA-TI"></div>
+          <div class="brand-logo"><img src="assets/logo_vigia.png" alt=""></div>
           <div>
             <h1>VIGIA-TI</h1>
             <span>Catálogo de Sistemas e Ativos</span>
@@ -35,12 +32,12 @@
           <small id="usrPerfil">Gestor de TI</small>
         </div>
         <button type="button" class="sb-btn" id="troca">
-          <i class="ph-duotone ph-user-switch ico" style="font-size:16px" aria-hidden="true"></i>
-          Trocar Perfil
+          <i class="ph ph-user-switch ico" style="font-size:16px" aria-hidden="true"></i>
+          <span class="sb-action-label">Trocar Perfil</span>
         </button>
         <button type="button" class="sb-btn" id="btnReset">
-          <i class="ph-duotone ph-arrow-counter-clockwise ico" style="font-size:16px" aria-hidden="true"></i>
-          Restaurar Exemplo
+          <i class="ph ph-arrow-counter-clockwise ico" style="font-size:16px" aria-hidden="true"></i>
+          <span class="sb-action-label">Restaurar Exemplo</span>
         </button>
       </div>
     </aside>
@@ -49,8 +46,9 @@
     <div class="workspace">
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:12px">
+          <button type="button" id="btnSidebarToggle" class="sidebar-toggle" aria-label="Recolher menu lateral" title="Recolher menu lateral" aria-expanded="true" aria-controls="sidebar"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button>
           <button type="button" id="btnMobileMenu" class="menu-toggle" aria-label="Abrir menu lateral">
-            <i class="ph-duotone ph-list ico" style="font-size:16px" aria-hidden="true"></i>
+            <i class="ph ph-list ico" style="font-size:16px" aria-hidden="true"></i>
             Menu
           </button>
           <div class="topbar-title">
@@ -66,15 +64,15 @@
           </div>
           <button type="button" id="btnTheme" title="Alternar entre modo claro e escuro">Modo Escuro</button>
           <button type="button" id="btnCsv" title="Baixar tabela em planilha Excel (CSV)">
-            <i class="ph-duotone ph-download-simple ico" style="font-size:16px" aria-hidden="true"></i>
+            <i class="ph ph-download-simple ico" style="font-size:16px" aria-hidden="true"></i>
             Exportar CSV
           </button>
           <button type="button" onclick="window.print()" title="Imprimir ou salvar relatório em PDF">
-            <i class="ph-duotone ph-printer ico" style="font-size:16px" aria-hidden="true"></i>
+            <i class="ph ph-printer ico" style="font-size:16px" aria-hidden="true"></i>
             Imprimir
           </button>
           <button type="button" class="p" id="novo">
-            <i class="ph-duotone ph-plus ico" style="font-size:16px" aria-hidden="true"></i>
+            <i class="ph ph-plus ico" style="font-size:16px" aria-hidden="true"></i>
             Cadastrar
           </button>
         </div>
@@ -91,25 +89,25 @@
           <div class="grid2">
             <div class="box">
               <div class="box-header">
-                <h3 class="h-ico"><i class="ph-duotone ph-buildings"></i>Custo anual por setor</h3>
+                <h3 class="h-ico"><i class="ph ph-buildings"></i>Custo anual por setor</h3>
               </div>
               <div id="porSetor"></div>
             </div>
             <div class="box">
               <div class="box-header">
-                <h3 class="h-ico"><i class="ph-duotone ph-database"></i>Origem dos dados</h3>
+                <h3 class="h-ico"><i class="ph ph-database"></i>Origem dos dados</h3>
               </div>
               <div id="porPapel"></div>
             </div>
             <div class="box">
               <div class="box-header">
-                <h3 class="h-ico"><i class="ph-duotone ph-shield-warning"></i>Alertas de privacidade (LGPD)</h3>
+                <h3 class="h-ico"><i class="ph ph-shield-warning"></i>Alertas de privacidade (LGPD)</h3>
               </div>
               <div id="resumoLgpdPainel"></div>
             </div>
             <div class="box">
               <div class="box-header">
-                <h3 class="h-ico"><i class="ph-duotone ph-calendar-x"></i>Contratos próximos do vencimento</h3>
+                <h3 class="h-ico"><i class="ph ph-calendar-x"></i>Contratos próximos do vencimento</h3>
               </div>
               <div id="venc"></div>
             </div>
@@ -144,11 +142,11 @@
             <table>
               <thead>
                 <tr>
-                  <th class="sortable" data-sort="nome">Ferramenta ↕</th>
-                  <th class="sortable" data-sort="setor">Setor ↕</th>
+                  <th class="sortable" data-sort="nome">Ferramenta <i class="ph ph-arrows-down-up" aria-hidden="true"></i></th>
+                  <th class="sortable" data-sort="setor">Setor <i class="ph ph-arrows-down-up" aria-hidden="true"></i></th>
                   <th>Origem e Uso</th>
-                  <th class="sortable" data-sort="risco">Risco LGPD ↕</th>
-                  <th class="num sortable" data-sort="tco">Custo Anual ↕</th>
+                  <th class="sortable" data-sort="risco">Risco LGPD <i class="ph ph-arrows-down-up" aria-hidden="true"></i></th>
+                  <th class="num sortable" data-sort="tco">Custo Anual <i class="ph ph-arrows-down-up" aria-hidden="true"></i></th>
                   <th class="num">Ações</th>
                 </tr>
               </thead>
@@ -158,7 +156,7 @@
 
           <div class="box" style="margin-top:24px">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-users-three"></i>Ferramentas por setor</h3>
+              <h3 class="h-ico"><i class="ph ph-users-three"></i>Ferramentas por setor</h3>
             </div>
             <div id="viewSetores"></div>
           </div>
@@ -168,21 +166,21 @@
         <section id="sec-sobreposicoes" class="vw" hidden>
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-calculator"></i>Simulador de economia</h3>
+              <h3 class="h-ico"><i class="ph ph-calculator"></i>Simulador de economia</h3>
             </div>
             <div id="simuladorEco"></div>
           </div>
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-copy"></i>Ferramentas duplicadas</h3>
+              <h3 class="h-ico"><i class="ph ph-copy"></i>Ferramentas duplicadas</h3>
             </div>
             <div id="ovl"></div>
           </div>
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-git-merge"></i>Planos de unificação</h3>
+              <h3 class="h-ico"><i class="ph ph-git-merge"></i>Planos de unificação</h3>
             </div>
             <div id="listaPlanos"></div>
           </div>
@@ -194,7 +192,7 @@
         <section id="sec-governanca" class="vw" hidden>
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-graph"></i>Mapa de conexões e ferramentas isoladas</h3>
+              <h3 class="h-ico"><i class="ph ph-graph"></i>Mapa de conexões e ferramentas isoladas</h3>
             </div>
             <div id="mapa"></div>
             <div id="integ" style="margin-top:12px"></div>
@@ -202,21 +200,21 @@
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-share-network"></i>Dispersão dos dados pela instituição</h3>
+              <h3 class="h-ico"><i class="ph ph-share-network"></i>Dispersão dos dados pela instituição</h3>
             </div>
             <div id="lgpdDispersao"></div>
           </div>
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-hourglass-medium"></i>Aguardando avaliação da TI</h3>
+              <h3 class="h-ico"><i class="ph ph-hourglass-medium"></i>Aguardando avaliação da TI</h3>
             </div>
             <div id="govFila"></div>
           </div>
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-lock-key"></i>Controles de segurança por ferramenta</h3>
+              <h3 class="h-ico"><i class="ph ph-lock-key"></i>Controles de segurança por ferramenta</h3>
             </div>
             <div id="lgpdMatriz"></div>
           </div>
@@ -228,7 +226,7 @@
 
           <div class="box" id="boxHistorico" style="margin-top:20px">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-clock-counter-clockwise"></i>Histórico de alterações</h3>
+              <h3 class="h-ico"><i class="ph ph-clock-counter-clockwise"></i>Histórico de alterações</h3>
             </div>
             <div id="hist"></div>
           </div>
@@ -240,7 +238,7 @@
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-users-three"></i>Usuários e solicitações de acesso</h3>
+              <h3 class="h-ico"><i class="ph ph-users-three"></i>Usuários e solicitações de acesso</h3>
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
                 <div class="pill-tabs" id="userFilterTabs">
                   <button type="button" class="pill-tab active" data-uf="todos">Todos</button>
@@ -269,7 +267,7 @@
 
           <div class="box">
             <div class="box-header">
-              <h3 class="h-ico"><i class="ph-duotone ph-shield-check"></i>Matriz de níveis de acesso por perfil</h3>
+              <h3 class="h-ico"><i class="ph ph-shield-check"></i>Matriz de níveis de acesso por perfil</h3>
             </div>
             <p style="margin:0 0 12px;color:var(--mu);font-size:0.86rem">
               Defina o que cada perfil pode executar na plataforma. As alterações entram em vigor imediatamente no banco de dados.
@@ -306,7 +304,7 @@
           <h2 id="dt" style="margin:0 0 4px;font-size:1.25rem">Cadastrar Ferramenta</h2>
           <p style="margin:0;color:var(--tx-sec);font-size:0.88rem">Registre os dados do sistema ou planilha para compor o catálogo único da instituição.</p>
         </div>
-        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar janela"><i class="ph-duotone ph-x"></i></button>
+        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar janela"><i class="ph ph-x"></i></button>
       </div>
 
       <fieldset>
@@ -440,7 +438,7 @@
     <form id="frmPlano" method="dialog">
       <div class="modal-head">
         <h2 style="margin:0;font-size:1.2rem">Aprovar Plano de Unificação</h2>
-        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar janela"><i class="ph-duotone ph-x"></i></button>
+        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar janela"><i class="ph ph-x"></i></button>
       </div>
       <p id="plResumo" style="font-weight:700;color:var(--ac);margin:0 0 14px"></p>
       <input type="hidden" id="plOrigId">
@@ -482,7 +480,7 @@
           <h2 id="duTitle" style="margin:0 0 4px;font-size:1.2rem">Novo Usuário</h2>
           <p style="margin:0;color:var(--mu);font-size:0.86rem">Crie uma conta, atualize o setor ou redefina a senha do usuário.</p>
         </div>
-        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar janela"><i class="ph-duotone ph-x"></i></button>
+        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar janela"><i class="ph ph-x"></i></button>
       </div>
       <div class="fg" style="margin-top:12px">
         <label>Nome completo *<input name="nome" id="uNome" required></label>
@@ -516,10 +514,10 @@
 
   <!-- MODAL: LOGIN E CADASTRO DE CONTA -->
   <dialog id="login">
-    <div class="login-brand">
-      <img src="assets/logo-vigiati.jpg" alt="Logo VIGIA-TI">
+    <div class="auth-brand">
+      <div class="brand-logo"><img src="assets/logo_vigia.png" alt=""></div>
       <div>
-        <h2 style="margin:0 0 2px;font-size:1.25rem">VIGIA-TI · Acesso Institucional</h2>
+        <h2 style="margin:0 0 4px;font-size:1.25rem">VIGIA-TI · Acesso Institucional</h2>
         <p style="margin:0;color:var(--mu);font-size:0.86rem">Entre com sua conta ou solicite um novo acesso à área de TI.</p>
       </div>
     </div>
