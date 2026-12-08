@@ -123,9 +123,9 @@ const PH_ICONS = {
   usersGear: "user-circle-gear"
 };
 
-// Ícone Phosphor (Duotone) — a cor herda do texto (currentColor)
+// Ícone Phosphor (Regular) — a cor herda do texto (currentColor)
 function ico(name, size = 14) {
-  return `<i class="ph-duotone ph-${PH_ICONS[name] || "circle"} ico" style="font-size:${size}px" aria-hidden="true"></i>`;
+  return `<i class="ph ph-${PH_ICONS[name] || "circle"} ico" style="font-size:${size}px" aria-hidden="true"></i>`;
 }
 
 // Status dot (círculo de 6px com brilho leve da mesma cor do texto)
@@ -798,16 +798,16 @@ function renderSobreposicoes() {
         .map((o) => {
           const rZ = avaliarRiscoLGPD(o.z);
           const hZ = horasAno(o.z);
-          return `<div class="ov">
+          return `<div class="ov consolidation-row">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
-              <div style="flex:1 1 480px">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
-                  <span class="tag p-fonte-oficial">${dot()} Manter Oficial: ${esc(o.k.nome)} (${esc(o.k.setor)})</span>
-                  <span style="color:var(--mu);font-weight:700">← Absorver ←</span>
-                  <span class="tag p-copia-paralela">${dot()} Desativar Cópia: ${esc(o.z.nome)} (${esc(o.z.setor)})</span>
+              <div class="consolidation-content" style="flex:1 1 480px">
+                <div class="consolidation-pair">
+                  <div class="consolidation-system"><span class="consolidation-label">Manter fonte oficial</span><strong>${esc(o.k.nome)}</strong><span class="consolidation-sector">${esc(o.k.setor)}</span></div>
+                  <span class="consolidation-direction"><i class="ph ph-arrow-left" aria-hidden="true"></i><span>Absorver</span></span>
+                  <div class="consolidation-system"><span class="consolidation-label">Desativar cópia</span><strong>${esc(o.z.nome)}</strong><span class="consolidation-sector">${esc(o.z.setor)}</span></div>
                 </div>
-                <small><b>Problema identificado:</b> ${esc(o.motivos.join(" · "))}</small>
-                <small><b>Impacto da unificação:</b> Elimina <b>${hZ} horas/ano de retrabalho</b> (${o.z.horasRetrabalhoSem || 0}h/sem), poupa <b>${brl(tco(o.z))}/ano</b> e remove Risco LGPD ${rZ.nivel}.</small>
+                <small class="consolidation-reason"><b>Problema identificado</b> ${esc(o.motivos.join(" · "))}</small>
+                <div class="consolidation-impact"><span><strong>${hZ} h/ano</strong><small>de retrabalho eliminado (${o.z.horasRetrabalhoSem || 0}h/sem)</small></span><span><strong>${brl(tco(o.z))}/ano</strong><small>de economia</small></span><span><strong>Risco ${rZ.nivel}</strong><small>LGPD eliminado</small></span></div>
               </div>
               <div>
                 ${
@@ -831,7 +831,7 @@ function renderSobreposicoes() {
         <div class="plan-card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
             <div>
-              <b>Migrar de: ${esc(p.sistemaOrigemNome)} → Para Fonte Oficial: ${esc(p.sistemaDestinoNome)}</b>
+              <b>Migrar de: ${esc(p.sistemaOrigemNome)} <i class="ph ph-arrow-right" aria-hidden="true"></i> Para Fonte Oficial: ${esc(p.sistemaDestinoNome)}</b>
               <span class="tag ${p.status === "Concluído" ? "tag-ok" : "tag-warn"}" style="margin-left:6px">${dot()} ${esc(p.status)}</span>
             </div>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -1076,7 +1076,7 @@ function renderContratosSetoresRelatorios() {
         </tbody>
       </table>
     </div>
-    <div class="box"><h3 class="h-ico"><i class="ph-duotone ph-handshake"></i>Valor Contratado por Empresa Fornecedora</h3><div id="bf"></div></div>
+    <div class="box"><h3 class="h-ico"><i class="ph ph-handshake"></i>Valor Contratado por Empresa Fornecedora</h3><div id="bf"></div></div>
   `;
   renderBarras($("#bf"), fo, brl);
 
@@ -1123,7 +1123,7 @@ function renderContratosSetoresRelatorios() {
   $("#viewRelatorios").innerHTML = `
     <div class="box" style="margin-bottom:18px">
       <div class="box-header">
-        <h3 class="h-ico"><i class="ph-duotone ph-kanban"></i>Quadro de Decisão (Manter, Unificar ou Desligar)</h3>
+        <h3 class="h-ico"><i class="ph ph-kanban"></i>Quadro de Decisão (Manter, Unificar ou Desligar)</h3>
       </div>
       <div class="cols">
         ${Object.entries(gruposTime)
@@ -1151,7 +1151,7 @@ function renderContratosSetoresRelatorios() {
     </div>
     <div class="box">
       <div class="box-header">
-        <h3 class="h-ico"><i class="ph-duotone ph-key"></i>Licenças pagas sem uso</h3>
+        <h3 class="h-ico"><i class="ph ph-key"></i>Licenças pagas sem uso</h3>
       </div>
       ${
         lo.length
@@ -1196,7 +1196,7 @@ function abrirDetalhe(s) {
     <div style="padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:10px">
       <div class="modal-head" style="margin-bottom:6px">
         <h2 style="margin:0;font-size:1.3rem">${esc(s.nome)}</h2>
-        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar ficha"><i class="ph-duotone ph-x"></i></button>
+        <button type="button" class="modal-close" onclick="this.closest('dialog').close()" aria-label="Fechar ficha"><i class="ph ph-x"></i></button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         ${renderBadgePapel(s.papelDados)}
@@ -1481,7 +1481,7 @@ function atualizarRota() {
       if (k === "governanca" && pendenciasGov > 0) badge = `<span class="nav-count" title="Aguardando avaliação da TI">${pendenciasGov}</span>`;
       if (k === "sobreposicoes" && qtdSobrep > 0) badge = `<span class="nav-count" title="Duplicidades encontradas">${qtdSobrep}</span>`;
       if (k === "acessos" && pendingUsersCount > 0) badge = `<span class="nav-count" title="Solicitações de acesso pendentes">${pendingUsersCount}</span>`;
-      return `<a href="#${k}" class="${k === h ? "on" : ""}"><span class="nav-label">${ico(ic, 16)}<span>${t}</span></span>${badge}</a>`;
+      return `<a href="#${k}" title="${esc(t)}" aria-label="${esc(t)}" ${k === h ? 'aria-current="page"' : ""} class="${k === h ? "on" : ""}"><span class="nav-label">${ico(ic, 16)}<span>${t}</span></span>${badge}</a>`;
     })
     .join("");
 }
@@ -1554,6 +1554,22 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("DOMContentLoaded", () => {
   initPreferences();
+
+  const setSidebarCompact = (compact) => {
+    document.documentElement.classList.toggle("sidebar-compact", compact);
+    const button = $("#btnSidebarToggle");
+    button.setAttribute("aria-expanded", String(!compact));
+    const label = compact ? "Expandir menu lateral" : "Recolher menu lateral";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    localStorage.setItem("vigia_sidebar_compact", String(compact));
+  };
+  setSidebarCompact(localStorage.getItem("vigia_sidebar_compact") === "true");
+  $("#btnSidebarToggle").onclick = () => setSidebarCompact(!document.documentElement.classList.contains("sidebar-compact"));
+  $("#troca").title = "Trocar Perfil";
+  $("#btnReset").title = "Restaurar Exemplo";
+  $("#troca").setAttribute("aria-label", "Trocar Perfil");
+  $("#btnReset").setAttribute("aria-label", "Restaurar Exemplo");
 
   const toggleMenu = (abrir) => {
     const sb = $("#sidebar");
